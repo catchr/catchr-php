@@ -12,8 +12,13 @@ generated/Model/GetIdentity401Response.php
 generated/Model/Me.php
 generated/Model/ModelInterface.php
 generated/Model/Organization.php
+generated/Model/Usage.php
+generated/Model/UsageAccount.php
+generated/Model/UsageQuota.php
+generated/Model/UsageSummary.php
 generated/ObjectSerializer.php
 me.php
 openapi.json
 src/Client.php
+usage.json
 verify.py
