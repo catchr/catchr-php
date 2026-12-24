@@ -2,11 +2,13 @@
 
 Private preview of the Catchr public API. Build from this checkout with `composer install`.
 
-## Identify your organization
+## Check your organization and usage
 
 Supply `CATCHR_API_KEY` through your environment or secret manager. Keep the key
 out of source control and browser code. Use a server with Catchr public API v1
-enabled. The example calls `GET /v1/me` and returns the company linked to the key.
+enabled. Run each example separately.
+
+### GET /v1/me – Identify the organization associated with the API key
 
 ~~~php
 <?php
@@ -17,11 +19,26 @@ $result = $client->me();
 echo json_encode($result, JSON_THROW_ON_ERROR);
 ~~~
 
-A successful response contains an organization with a string ID and a name.
+### GET /v1/usage – Get organization usage and limits for the last 30 days
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->usage();
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+The identity response contains an organization with a string ID and a name.
 
 ~~~json
 {"organization":{"id":"12345","name":"Acme Agency"}}
 ~~~
+
+The usage response covers the rolling last 30 days. Each summary contains `used`
+and `limit` for platforms and accounts. A null limit means unlimited capacity.
+Identify an account by its platform and ID. See `usage.json` for a complete example.
 
 If you receive HTTP 401, check that the key is current. Replace it if someone
 regenerated the company key. If the organization is unexpected, check which
@@ -34,4 +51,4 @@ No real credentials are required.
 
 Generated from Catchr public OpenAPI 1.0.0 by Atome.
 Submit changes to the generation templates there. The bundled contract SHA-256 is
-`85815083242d3a2993222139309769730e4ddbf4e7dd6d7169f8289d765fd757`.
+`de31a51784bd18490902f1a325c5b87e3e122f911b8ac4e9d0100c64491fd85b`.

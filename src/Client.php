@@ -21,4 +21,9 @@ final readonly class Client
     {
         return (new Api\Api\OrganizationApi($this->http, $this->config))->getIdentity();
     }
+
+    public function usage(): Api\Model\Usage
+    {
+        return (new Api\Api\OrganizationApi($this->http, $this->config))->getUsage();
+    }
 }
