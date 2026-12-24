@@ -1,0 +1,15 @@
+{
+    "name": "catchr/sdk",
+    "description": "Catchr public API client",
+    "type": "library",
+    "require": {
+        "php": "^8.2",
+        "ext-curl": "*",
+        "ext-mbstring": "*",
+        "guzzlehttp/guzzle": "^7.9",
+        "guzzlehttp/psr7": "^2.7"
+    },
+    "autoload": {
+        "psr-4": {"Catchr\\": "src/", "CatchrGenerated\\": "generated/"}
+    }
+}
