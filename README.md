@@ -1,8 +1,12 @@
 # Catchr PHP SDK
 
 Private preview of the Catchr public API. Build from this checkout with `composer install`.
-Use a company API key from the environment. Keep it out of source control.
-The server must support public API v1.
+
+## Identify your organization
+
+Supply `CATCHR_API_KEY` through your environment or secret manager. Keep the key
+out of source control and browser code. Use a server with Catchr public API v1
+enabled. The example calls `GET /v1/me` and returns the company linked to the key.
 
 ~~~php
 <?php
@@ -13,6 +17,17 @@ $result = $client->me();
 echo json_encode($result, JSON_THROW_ON_ERROR);
 ~~~
 
+A successful response contains an organization with a string ID and a name.
+
+~~~json
+{"organization":{"id":"12345","name":"Acme Agency"}}
+~~~
+
+If you receive HTTP 401, check that the key is current. Replace it if someone
+regenerated the company key. If the organization is unexpected, check which
+company supplied your key before making further requests.
+
+## Verify the checkout
 
 Run `python3 verify.py` to build and exercise the client against a local test server.
 No real credentials are required.
