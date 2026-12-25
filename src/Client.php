@@ -17,6 +17,16 @@ final readonly class Client
         $this->http = new \GuzzleHttp\Client(['allow_redirects' => false, 'timeout' => 30]);
     }
 
+    public function listAccounts(?string $platform = null, ?string $scope = null, ?string $search = null, ?int $limit = null, ?string $cursor = null): Api\Model\AccountList
+    {
+        return (new Api\Api\AccountsApi($this->http, $this->config))->listAccounts($platform, $scope, $search, $limit, $cursor);
+    }
+
+    public function getAccount(string $platform, string $id): Api\Model\Account
+    {
+        return (new Api\Api\AccountsApi($this->http, $this->config))->getAccount($platform, $id);
+    }
+
     public function listConnectors(?string $category = null, ?string $capability = null): Api\Model\ConnectorList
     {
         return (new Api\Api\ConnectorsApi($this->http, $this->config))->listConnectors($category, $capability);
@@ -52,6 +62,16 @@ final readonly class Client
         return (new Api\Api\ConnectorsApi($this->http, $this->config))->getConnectorField($platform, $id, $source_id, $account_id, $options);
     }
 
+    public function listDestinations(?string $platform = null, ?int $limit = null, ?string $cursor = null): Api\Model\DestinationList
+    {
+        return (new Api\Api\DestinationsApi($this->http, $this->config))->listDestinations($platform, $limit, $cursor);
+    }
+
+    public function getDestination(string $id): Api\Model\Destination
+    {
+        return (new Api\Api\DestinationsApi($this->http, $this->config))->getDestination($id);
+    }
+
     public function me(): Api\Model\Me
     {
         return (new Api\Api\OrganizationApi($this->http, $this->config))->getIdentity();
@@ -60,5 +80,20 @@ final readonly class Client
     public function usage(): Api\Model\Usage
     {
         return (new Api\Api\OrganizationApi($this->http, $this->config))->getUsage();
+    }
+
+    public function listSources(?string $platform = null, ?string $status = null, ?string $include = null, ?int $limit = null, ?string $cursor = null): Api\Model\SourceList
+    {
+        return (new Api\Api\SourcesApi($this->http, $this->config))->listSources($platform, $status, $include, $limit, $cursor);
+    }
+
+    public function getSource(string $id, ?string $include = null): Api\Model\Source
+    {
+        return (new Api\Api\SourcesApi($this->http, $this->config))->getSource($id, $include);
+    }
+
+    public function listSourceAccounts(string $id, ?string $scope = null, ?string $search = null, ?int $limit = null, ?string $cursor = null): Api\Model\AccountList
+    {
+        return (new Api\Api\SourcesApi($this->http, $this->config))->listSourceAccounts($id, $scope, $search, $limit, $cursor);
     }
 }

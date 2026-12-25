@@ -2,12 +2,34 @@
 
 Private preview of the Catchr public API. Build from this checkout with `composer install`.
 
-## Discover connectors and check organization usage
+## Discover connectors, inspect inventory and check organization usage
 
 Supply `CATCHR_API_KEY` through your environment or secret manager. Keep the key
 out of source control and browser code. Use a server with Catchr public API v1
 enabled. Run each example separately. The lookup for an unknown action
 demonstrates HTTP 404.
+
+### GET /v1/accounts – List accounts across sources grouped by platform and account ID
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listAccounts(scope: "available", platform: "facebook-ads");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/accounts/{platform}/{id} – Get one account and its source activations
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getAccount("facebook-ads", "act_111");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
 
 ### GET /v1/connectors – List available connectors
 
@@ -86,6 +108,28 @@ $result = $client->getConnectorField("shopify", "customer/city");
 echo json_encode($result, JSON_THROW_ON_ERROR);
 ~~~
 
+### GET /v1/destinations – List configured export destinations
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listDestinations(platform: "big-query");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/destinations/{id} – Inspect a destination and its public settings
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getDestination("1");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
 ### GET /v1/me – Identify the organization associated with the API key
 
 ~~~php
@@ -105,6 +149,39 @@ require 'vendor/autoload.php';
 
 $client = new Catchr\Client(getenv('CATCHR_API_KEY'));
 $result = $client->usage();
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/sources – List configured sources and account counts
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listSources(include: "accounts");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/sources/{id} – Inspect a configured source
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getSource("1", include: "accounts");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/sources/{id}/accounts – List accounts with activation relative to one source
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listSourceAccounts("1", scope: "inactive");
 echo json_encode($result, JSON_THROW_ON_ERROR);
 ~~~
 
@@ -129,4 +206,4 @@ No real credentials are required.
 
 Generated from Catchr public OpenAPI 1.0.0 by Atome.
 Submit changes to the generation templates there. The bundled contract SHA-256 is
-`3a0e5a5f946de23e78aa6e54f07ef5bce6347b277067693ff1c81f8df2c2d782`.
+`189fd98658d565f3f4cfa8d8a9720746c88b587878c83d56e06d7c0a3a51c434`.
