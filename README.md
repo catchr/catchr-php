@@ -2,11 +2,89 @@
 
 Private preview of the Catchr public API. Build from this checkout with `composer install`.
 
-## Check your organization and usage
+## Discover connectors and check organization usage
 
 Supply `CATCHR_API_KEY` through your environment or secret manager. Keep the key
 out of source control and browser code. Use a server with Catchr public API v1
-enabled. Run each example separately.
+enabled. Run each example separately. The lookup for an unknown action
+demonstrates HTTP 404.
+
+### GET /v1/connectors – List available connectors
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listConnectors(category: "ads", capability: "source");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/connectors/{platform} – Describe the capabilities and options of a connector
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getConnector("facebook-ads");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/connectors/{platform}/actions – List supported actions
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listConnectorActions("facebook-ads");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/connectors/{platform}/actions/{id} – Describe an available action
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getConnectorAction("facebook-ads", "unknown");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/connectors/{platform}/destination – Describe destination job options
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getConnectorDestination("big-query");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/connectors/{platform}/source/fields – Search fields for a connector, report or connected account
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->listConnectorFields("amazon-ads", kind: "metric", limit: 2, options: ["report" => "SPONSORED_PRODUCTS"]);
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
+
+### GET /v1/connectors/{platform}/source/fields/{id} – Describe one field for the selected context
+
+~~~php
+<?php
+require 'vendor/autoload.php';
+
+$client = new Catchr\Client(getenv('CATCHR_API_KEY'));
+$result = $client->getConnectorField("shopify", "customer/city");
+echo json_encode($result, JSON_THROW_ON_ERROR);
+~~~
 
 ### GET /v1/me – Identify the organization associated with the API key
 
@@ -51,4 +129,4 @@ No real credentials are required.
 
 Generated from Catchr public OpenAPI 1.0.0 by Atome.
 Submit changes to the generation templates there. The bundled contract SHA-256 is
-`de31a51784bd18490902f1a325c5b87e3e122f911b8ac4e9d0100c64491fd85b`.
+`3a0e5a5f946de23e78aa6e54f07ef5bce6347b277067693ff1c81f8df2c2d782`.
