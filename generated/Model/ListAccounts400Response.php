@@ -1,6 +1,6 @@
 <?php
 /**
- * GetIdentity401Response
+ * ListAccounts400Response
  *
  * PHP version 8.1
  *
@@ -32,7 +32,7 @@ use \ArrayAccess;
 use \CatchrGenerated\ObjectSerializer;
 
 /**
- * GetIdentity401Response Class Doc Comment
+ * ListAccounts400Response Class Doc Comment
  *
  * @category Class
  * @package  CatchrGenerated
@@ -40,7 +40,7 @@ use \CatchrGenerated\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerializable
+class ListAccounts400Response implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -49,7 +49,7 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
       *
       * @var string
       */
-    protected static $openAPIModelName = 'getIdentity_401_response';
+    protected static $openAPIModelName = 'listAccounts_400_response';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -57,7 +57,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'message' => 'string'
+        'title' => 'string',
+        'detail' => 'string',
+        'status' => 'int',
+        'type' => 'string'
     ];
 
     /**
@@ -68,7 +71,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'message' => null
+        'title' => null,
+        'detail' => null,
+        'status' => null,
+        'type' => null
     ];
 
     /**
@@ -77,7 +83,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'message' => false
+        'title' => false,
+        'detail' => false,
+        'status' => false,
+        'type' => false
     ];
 
     /**
@@ -166,7 +175,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $attributeMap = [
-        'message' => 'message'
+        'title' => 'title',
+        'detail' => 'detail',
+        'status' => 'status',
+        'type' => 'type'
     ];
 
     /**
@@ -175,7 +187,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $setters = [
-        'message' => 'setMessage'
+        'title' => 'setTitle',
+        'detail' => 'setDetail',
+        'status' => 'setStatus',
+        'type' => 'setType'
     ];
 
     /**
@@ -184,7 +199,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
      * @var string[]
      */
     protected static $getters = [
-        'message' => 'getMessage'
+        'title' => 'getTitle',
+        'detail' => 'getDetail',
+        'status' => 'getStatus',
+        'type' => 'getType'
     ];
 
     /**
@@ -244,7 +262,10 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('detail', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
     }
 
     /**
@@ -274,9 +295,6 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
     {
         $invalidProperties = [];
 
-        if ($this->container['message'] === null) {
-            $invalidProperties[] = "'message' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -293,28 +311,109 @@ class GetIdentity401Response implements ModelInterface, ArrayAccess, \JsonSerial
 
 
     /**
-     * Gets message
+     * Gets title
      *
-     * @return string
+     * @return string|null
      */
-    public function getMessage()
+    public function getTitle()
     {
-        return $this->container['message'];
+        return $this->container['title'];
     }
 
     /**
-     * Sets message
+     * Sets title
      *
-     * @param string $message message
+     * @param string|null $title title
      *
      * @return self
      */
-    public function setMessage($message)
+    public function setTitle($title)
     {
-        if (is_null($message)) {
-            throw new \InvalidArgumentException('non-nullable message cannot be null');
+        if (is_null($title)) {
+            throw new \InvalidArgumentException('non-nullable title cannot be null');
         }
-        $this->container['message'] = $message;
+        $this->container['title'] = $title;
+
+        return $this;
+    }
+
+    /**
+     * Gets detail
+     *
+     * @return string|null
+     */
+    public function getDetail()
+    {
+        return $this->container['detail'];
+    }
+
+    /**
+     * Sets detail
+     *
+     * @param string|null $detail detail
+     *
+     * @return self
+     */
+    public function setDetail($detail)
+    {
+        if (is_null($detail)) {
+            throw new \InvalidArgumentException('non-nullable detail cannot be null');
+        }
+        $this->container['detail'] = $detail;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return int|null
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param int|null $status status
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            throw new \InvalidArgumentException('non-nullable status cannot be null');
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string|null
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string|null $type type
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $this->container['type'] = $type;
 
         return $this;
     }

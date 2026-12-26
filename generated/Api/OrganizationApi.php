@@ -137,7 +137,7 @@ class OrganizationApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \CatchrGenerated\Model\GetIdentity401Response|\CatchrGenerated\Model\Me
+     * @return \CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\Me
      */
     public function getIdentity(string $contentType = self::contentTypes['getIdentity'][0])
     {
@@ -154,7 +154,7 @@ class OrganizationApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \CatchrGenerated\Model\GetIdentity401Response|\CatchrGenerated\Model\Me, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\Me, HTTP status code, HTTP response headers (array of strings)
      */
     public function getIdentityWithHttpInfo(string $contentType = self::contentTypes['getIdentity'][0])
     {
@@ -186,7 +186,7 @@ class OrganizationApi
             switch($statusCode) {
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\CatchrGenerated\Model\GetIdentity401Response',
+                        '\CatchrGenerated\Model\ListAccounts401Response',
                         $request,
                         $response,
                     );
@@ -223,7 +223,7 @@ class OrganizationApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\CatchrGenerated\Model\GetIdentity401Response',
+                        '\CatchrGenerated\Model\ListAccounts401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -403,7 +403,7 @@ class OrganizationApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \CatchrGenerated\Model\GetIdentity401Response|\CatchrGenerated\Model\Usage
+     * @return \CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\Usage
      */
     public function getUsage(string $contentType = self::contentTypes['getUsage'][0])
     {
@@ -420,7 +420,7 @@ class OrganizationApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \CatchrGenerated\Model\GetIdentity401Response|\CatchrGenerated\Model\Usage, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\Usage, HTTP status code, HTTP response headers (array of strings)
      */
     public function getUsageWithHttpInfo(string $contentType = self::contentTypes['getUsage'][0])
     {
@@ -452,7 +452,7 @@ class OrganizationApi
             switch($statusCode) {
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\CatchrGenerated\Model\GetIdentity401Response',
+                        '\CatchrGenerated\Model\ListAccounts401Response',
                         $request,
                         $response,
                     );
@@ -489,7 +489,7 @@ class OrganizationApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\CatchrGenerated\Model\GetIdentity401Response',
+                        '\CatchrGenerated\Model\ListAccounts401Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

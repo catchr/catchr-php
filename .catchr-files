@@ -35,7 +35,8 @@ generated/Model/Destination.php
 generated/Model/DestinationCapability.php
 generated/Model/DestinationList.php
 generated/Model/FieldPagination.php
-generated/Model/GetIdentity401Response.php
+generated/Model/ListAccounts400Response.php
+generated/Model/ListAccounts401Response.php
 generated/Model/Me.php
 generated/Model/ModelInterface.php
 generated/Model/OptionChoice.php

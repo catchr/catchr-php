@@ -153,7 +153,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\Connector
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\Connector
      */
     public function getConnector($platform, string $contentType = self::contentTypes['getConnector'][0])
     {
@@ -171,7 +171,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\Connector, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\Connector, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectorWithHttpInfo($platform, string $contentType = self::contentTypes['getConnector'][0])
     {
@@ -201,6 +201,24 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\Connector',
@@ -231,6 +249,30 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -359,7 +401,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -426,7 +468,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\ConnectorAction
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorAction
      */
     public function getConnectorAction($platform, $id, string $contentType = self::contentTypes['getConnectorAction'][0])
     {
@@ -445,7 +487,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\ConnectorAction, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorAction, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectorActionWithHttpInfo($platform, $id, string $contentType = self::contentTypes['getConnectorAction'][0])
     {
@@ -475,6 +517,24 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\ConnectorAction',
@@ -505,6 +565,30 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -651,7 +735,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -717,7 +801,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\ConnectorDestination
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorDestination
      */
     public function getConnectorDestination($platform, string $contentType = self::contentTypes['getConnectorDestination'][0])
     {
@@ -735,7 +819,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\ConnectorDestination, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorDestination, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectorDestinationWithHttpInfo($platform, string $contentType = self::contentTypes['getConnectorDestination'][0])
     {
@@ -765,6 +849,24 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\ConnectorDestination',
@@ -795,6 +897,30 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -923,7 +1049,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -993,7 +1119,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\ConnectorFieldDetail
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorFieldDetail
      */
     public function getConnectorField($platform, $id, $source_id = null, $account_id = null, $options = null, string $contentType = self::contentTypes['getConnectorField'][0])
     {
@@ -1015,7 +1141,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\ConnectorFieldDetail, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorFieldDetail, HTTP status code, HTTP response headers (array of strings)
      */
     public function getConnectorFieldWithHttpInfo($platform, $id, $source_id = null, $account_id = null, $options = null, string $contentType = self::contentTypes['getConnectorField'][0])
     {
@@ -1045,6 +1171,30 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\ConnectorFieldDetail',
@@ -1075,6 +1225,38 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1260,7 +1442,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -1326,7 +1508,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\ConnectorActions
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorActions
      */
     public function listConnectorActions($platform, string $contentType = self::contentTypes['listConnectorActions'][0])
     {
@@ -1344,7 +1526,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\ConnectorActions, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorActions, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectorActionsWithHttpInfo($platform, string $contentType = self::contentTypes['listConnectorActions'][0])
     {
@@ -1374,6 +1556,24 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\ConnectorActions',
@@ -1404,6 +1604,30 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1532,7 +1756,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -1607,7 +1831,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\ConnectorFields
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorFields
      */
     public function listConnectorFields($platform, $kind = null, $search = null, $group = null, $origin = null, $limit = 25, $cursor = null, $source_id = null, $account_id = null, $options = null, string $contentType = self::contentTypes['listConnectorFields'][0])
     {
@@ -1634,7 +1858,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\ConnectorFields, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ConnectorFields, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectorFieldsWithHttpInfo($platform, $kind = null, $search = null, $group = null, $origin = null, $limit = 25, $cursor = null, $source_id = null, $account_id = null, $options = null, string $contentType = self::contentTypes['listConnectorFields'][0])
     {
@@ -1664,6 +1888,30 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\ConnectorFields',
@@ -1694,6 +1942,38 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1945,7 +2225,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -2012,7 +2292,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\ConnectorList
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ConnectorList
      */
     public function listConnectors($category = null, $capability = null, string $contentType = self::contentTypes['listConnectors'][0])
     {
@@ -2031,7 +2311,7 @@ class ConnectorsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\ConnectorList, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ConnectorList, HTTP status code, HTTP response headers (array of strings)
      */
     public function listConnectorsWithHttpInfo($category = null, $capability = null, string $contentType = self::contentTypes['listConnectors'][0])
     {
@@ -2061,6 +2341,18 @@ class ConnectorsApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\ConnectorList',
@@ -2091,6 +2383,22 @@ class ConnectorsApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2227,7 +2535,7 @@ class ConnectorsApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );

@@ -135,7 +135,7 @@ class QueryApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array<string,mixed>[]
+     * @return array<string,mixed>[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response
      */
     public function runQuery($query, string $contentType = self::contentTypes['runQuery'][0])
     {
@@ -153,7 +153,7 @@ class QueryApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of array<string,mixed>[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function runQueryWithHttpInfo($query, string $contentType = self::contentTypes['runQuery'][0])
     {
@@ -189,6 +189,42 @@ class QueryApi
                         $request,
                         $response,
                     );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
             }
 
 
@@ -217,6 +253,54 @@ class QueryApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         'array<string,mixed>[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -333,7 +417,7 @@ class QueryApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'text/csv', ],
+            ['application/json', 'text/csv', 'application/problem+json', ],
             $contentType,
             $multipart
         );

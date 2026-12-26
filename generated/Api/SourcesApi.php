@@ -142,7 +142,7 @@ class SourcesApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\Source
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\Source
      */
     public function getSource($id, $include = null, string $contentType = self::contentTypes['getSource'][0])
     {
@@ -161,7 +161,7 @@ class SourcesApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\Source, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\Source, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSourceWithHttpInfo($id, $include = null, string $contentType = self::contentTypes['getSource'][0])
     {
@@ -191,6 +191,24 @@ class SourcesApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\Source',
@@ -221,6 +239,30 @@ class SourcesApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -362,7 +404,7 @@ class SourcesApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -432,7 +474,7 @@ class SourcesApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\AccountList
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\AccountList
      */
     public function listSourceAccounts($id, $scope = 'active', $search = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSourceAccounts'][0])
     {
@@ -454,7 +496,7 @@ class SourcesApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\AccountList, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\AccountList, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSourceAccountsWithHttpInfo($id, $scope = 'active', $search = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSourceAccounts'][0])
     {
@@ -484,6 +526,30 @@ class SourcesApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\AccountList',
@@ -514,6 +580,38 @@ class SourcesApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -700,7 +798,7 @@ class SourcesApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
@@ -770,7 +868,7 @@ class SourcesApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return |\CatchrGenerated\Model\SourceList
+     * @return \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\SourceList
      */
     public function listSources($platform = null, $status = null, $include = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSources'][0])
     {
@@ -792,7 +890,7 @@ class SourcesApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of |\CatchrGenerated\Model\SourceList, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\SourceList, HTTP status code, HTTP response headers (array of strings)
      */
     public function listSourcesWithHttpInfo($platform = null, $status = null, $include = null, $limit = 50, $cursor = null, string $contentType = self::contentTypes['listSources'][0])
     {
@@ -822,6 +920,18 @@ class SourcesApi
 
 
             switch($statusCode) {
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $request,
+                        $response,
+                    );
                 case 200:
                     return $this->handleResponseWithDataType(
                         '\CatchrGenerated\Model\SourceList',
@@ -852,6 +962,22 @@ class SourcesApi
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts400Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\CatchrGenerated\Model\ListAccounts401Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -1033,7 +1159,7 @@ class SourcesApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['application/json', ],
+            ['application/problem+json', 'application/json', ],
             $contentType,
             $multipart
         );
