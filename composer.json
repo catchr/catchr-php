@@ -1,7 +1,9 @@
 {
-    "name": "catchr/sdk",
+    "name": "catchr/catchr-php",
     "description": "Catchr public API client",
     "type": "library",
+    "license": "MIT",
+    "homepage": "https://docs.catchr.io/api/",
     "require": {
         "php": "^8.2",
         "ext-curl": "*",
