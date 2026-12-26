@@ -17,6 +17,21 @@ final readonly class Client
         $this->http = new \GuzzleHttp\Client(['allow_redirects' => false, 'timeout' => 30]);
     }
 
+    /** @return list<array<string, mixed>>|string */
+    public function query(Api\Model\Query|array $body): array|string
+    {
+        $api = new Api\Api\QueryApi($this->http, $this->config);
+        $request = $api->runQueryRequest($body);
+        $response = $this->http->send($request, ['http_errors' => false]);
+        if (200 !== $response->getStatusCode()) {
+            throw new Api\ApiException($response->getReasonPhrase(), $response->getStatusCode());
+        }
+        $content = (string) $response->getBody();
+
+        return str_starts_with($response->getHeaderLine('Content-Type'), 'text/csv')
+            ? $content : json_decode($content, true, 512, JSON_THROW_ON_ERROR);
+    }
+
     public function listAccounts(?string $platform = null, ?string $scope = null, ?string $search = null, ?int $limit = null, ?string $cursor = null): Api\Model\AccountList
     {
         return (new Api\Api\AccountsApi($this->http, $this->config))->listAccounts($platform, $scope, $search, $limit, $cursor);

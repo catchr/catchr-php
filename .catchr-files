@@ -8,6 +8,7 @@ generated/Api/AccountsApi.php
 generated/Api/ConnectorsApi.php
 generated/Api/DestinationsApi.php
 generated/Api/OrganizationApi.php
+generated/Api/QueryApi.php
 generated/Api/SourcesApi.php
 generated/ApiException.php
 generated/Configuration.php
@@ -39,6 +40,9 @@ generated/Model/Me.php
 generated/Model/ModelInterface.php
 generated/Model/OptionChoice.php
 generated/Model/Organization.php
+generated/Model/Query.php
+generated/Model/QueryAccount.php
+generated/Model/QueryFilter.php
 generated/Model/Source.php
 generated/Model/SourceCapability.php
 generated/Model/SourceList.php
@@ -50,6 +54,7 @@ generated/ObjectSerializer.php
 inventory.json
 me.php
 openapi.json
+query.json
 src/Client.php
 usage.json
 verify.py

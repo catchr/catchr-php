@@ -17,6 +17,8 @@ try {
         'getConnectorField' => $client->getConnectorField("shopify", "customer/city"),
         'listDestinations' => $client->listDestinations(platform: "big-query"),
         'getDestination' => $client->getDestination("1"),
+        'query_json' => $client->query(json_decode('{"platform": "facebook-ads", "accounts": [{"id": "act_111", "source_id": "1"}], "date": "LAST_7_DAYS", "fields": ["campaign_name", "clicks"], "filters": [{"field": "clicks", "type": "greater_than", "value": 0}], "format": "json"}', true, 512, JSON_THROW_ON_ERROR)),
+        'query_csv' => $client->query(json_decode('{"platform": "facebook-ads", "accounts": [{"id": "act_111", "source_id": "1"}], "date": "LAST_7_DAYS", "fields": ["campaign_name", "clicks"], "filters": [{"field": "clicks", "type": "greater_than", "value": 0}], "format": "csv"}', true, 512, JSON_THROW_ON_ERROR)),
         'listSources' => $client->listSources(include: "accounts"),
         'getSource' => $client->getSource("1", include: "accounts"),
         'listSourceAccounts' => $client->listSourceAccounts("1", scope: "inactive"),
