@@ -70,7 +70,7 @@ class Query implements ModelInterface, ArrayAccess, \JsonSerializable
         'since' => 'string',
         'include_current_date' => 'bool',
         'offset_time' => 'int',
-        'options' => 'array<string,mixed>'
+        'options' => 'object'
     ];
 
     /**
@@ -880,7 +880,7 @@ class Query implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets options
      *
-     * @return array<string,mixed>|null
+     * @return object|null
      */
     public function getOptions()
     {
@@ -890,7 +890,7 @@ class Query implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets options
      *
-     * @param array<string,mixed>|null $options Connector options by ID from GET /connectors/{platform}/source/fields. Use scalar values or lists of scalars for multi-select options. Account and request parameters cannot be overridden.
+     * @param object|null $options Connector options by ID from GET /connectors/{platform}/source/fields. Use scalar values or lists of scalars for multi-select options. Account and request parameters cannot be overridden.
      *
      * @return self
      */

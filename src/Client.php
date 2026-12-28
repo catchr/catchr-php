@@ -20,8 +20,27 @@ final readonly class Client
     /** @return list<array<string, mixed>>|string */
     public function query(Api\Model\Query|array $body): array|string
     {
-        $api = new Api\Api\QueryApi($this->http, $this->config);
-        $request = $api->runQueryRequest($body);
+        $api = new Api\Api\AnalyticsApi($this->http, $this->config);
+
+        return $this->queryResponse($api->runQueryRequest($body));
+    }
+
+    /** @return list<array<string, mixed>>|string */
+    public function unifiedQuery(Api\Model\UnifiedQuery|array $body): array|string
+    {
+        $api = new Api\Api\AnalyticsApi($this->http, $this->config);
+
+        return $this->queryResponse($api->runUnifiedQueryRequest($body));
+    }
+
+    public function unifiedFields(Api\Model\UnifiedFields|array $body): Api\Model\UnifiedFieldList
+    {
+        return (new Api\Api\AnalyticsApi($this->http, $this->config))->listUnifiedFields($body);
+    }
+
+    /** @return list<array<string, mixed>>|string */
+    private function queryResponse(\Psr\Http\Message\RequestInterface $request): array|string
+    {
         $response = $this->http->send($request, ['http_errors' => false]);
         if (200 !== $response->getStatusCode()) {
             throw new Api\ApiException($response->getReasonPhrase(), $response->getStatusCode());

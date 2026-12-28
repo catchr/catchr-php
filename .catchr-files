@@ -17,10 +17,10 @@ composer.lock
 examples.json
 examples/campaigns.php
 generated/Api/AccountsApi.php
+generated/Api/AnalyticsApi.php
 generated/Api/ConnectorsApi.php
 generated/Api/DestinationsApi.php
 generated/Api/OrganizationApi.php
-generated/Api/QueryApi.php
 generated/Api/SourcesApi.php
 generated/ApiException.php
 generated/Configuration.php
@@ -59,6 +59,10 @@ generated/Model/QueryFilter.php
 generated/Model/Source.php
 generated/Model/SourceCapability.php
 generated/Model/SourceList.php
+generated/Model/UnifiedField.php
+generated/Model/UnifiedFieldList.php
+generated/Model/UnifiedFields.php
+generated/Model/UnifiedQuery.php
 generated/Model/Usage.php
 generated/Model/UsageAccount.php
 generated/Model/UsageQuota.php
@@ -70,5 +74,7 @@ openapi.json
 query.json
 release.py
 src/Client.php
+unified-fields.json
+unified-query.json
 usage.json
 verify.py
