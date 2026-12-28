@@ -496,7 +496,7 @@ class AnalyticsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return object[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response
+     * @return array<string,mixed>[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response
      */
     public function runQuery($query, string $contentType = self::contentTypes['runQuery'][0])
     {
@@ -514,7 +514,7 @@ class AnalyticsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of object[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function runQueryWithHttpInfo($query, string $contentType = self::contentTypes['runQuery'][0])
     {
@@ -546,7 +546,7 @@ class AnalyticsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'object[]',
+                        'array<string,mixed>[]',
                         $request,
                         $response,
                     );
@@ -604,7 +604,7 @@ class AnalyticsApi
             }
 
             return $this->handleResponseWithDataType(
-                'object[]',
+                'array<string,mixed>[]',
                 $request,
                 $response,
             );
@@ -613,7 +613,7 @@ class AnalyticsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'object[]',
+                        'array<string,mixed>[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -707,7 +707,7 @@ class AnalyticsApi
      */
     public function runQueryAsyncWithHttpInfo($query, string $contentType = self::contentTypes['runQuery'][0])
     {
-        $returnType = 'object[]';
+        $returnType = 'array<string,mixed>[]';
         $request = $this->runQueryRequest($query, $contentType);
 
         return $this->client
@@ -851,7 +851,7 @@ class AnalyticsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return object[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response
+     * @return array<string,mixed>[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response
      */
     public function runUnifiedQuery($unified_query, string $contentType = self::contentTypes['runUnifiedQuery'][0])
     {
@@ -869,7 +869,7 @@ class AnalyticsApi
      *
      * @throws \CatchrGenerated\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of object[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response, HTTP status code, HTTP response headers (array of strings)
+     * @return array of array<string,mixed>[]|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts401Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response|\CatchrGenerated\Model\ListAccounts400Response, HTTP status code, HTTP response headers (array of strings)
      */
     public function runUnifiedQueryWithHttpInfo($unified_query, string $contentType = self::contentTypes['runUnifiedQuery'][0])
     {
@@ -901,7 +901,7 @@ class AnalyticsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        'object[]',
+                        'array<string,mixed>[]',
                         $request,
                         $response,
                     );
@@ -959,7 +959,7 @@ class AnalyticsApi
             }
 
             return $this->handleResponseWithDataType(
-                'object[]',
+                'array<string,mixed>[]',
                 $request,
                 $response,
             );
@@ -968,7 +968,7 @@ class AnalyticsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'object[]',
+                        'array<string,mixed>[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1062,7 +1062,7 @@ class AnalyticsApi
      */
     public function runUnifiedQueryAsyncWithHttpInfo($unified_query, string $contentType = self::contentTypes['runUnifiedQuery'][0])
     {
-        $returnType = 'object[]';
+        $returnType = 'array<string,mixed>[]';
         $request = $this->runUnifiedQueryRequest($unified_query, $contentType);
 
         return $this->client

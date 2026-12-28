@@ -60,7 +60,15 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'string',
         'name' => 'string',
         'description' => 'string',
-        'parameters' => '\CatchrGenerated\Model\ConnectorOption[]'
+        'parameters' => '\CatchrGenerated\Model\ConnectorOption[]',
+        'platform' => 'string',
+        'version' => 'int',
+        'kind' => 'string',
+        'path' => 'string',
+        'command' => 'string',
+        'capabilities' => 'array<string,mixed>',
+        'input_schema' => 'array<string,mixed>',
+        'result_schema' => 'array<string,mixed>'
     ];
 
     /**
@@ -74,7 +82,15 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => null,
         'name' => null,
         'description' => null,
-        'parameters' => null
+        'parameters' => null,
+        'platform' => null,
+        'version' => null,
+        'kind' => null,
+        'path' => null,
+        'command' => null,
+        'capabilities' => null,
+        'input_schema' => null,
+        'result_schema' => null
     ];
 
     /**
@@ -86,7 +102,15 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => false,
         'name' => false,
         'description' => false,
-        'parameters' => false
+        'parameters' => false,
+        'platform' => false,
+        'version' => false,
+        'kind' => false,
+        'path' => false,
+        'command' => false,
+        'capabilities' => false,
+        'input_schema' => false,
+        'result_schema' => false
     ];
 
     /**
@@ -178,7 +202,15 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'id',
         'name' => 'name',
         'description' => 'description',
-        'parameters' => 'parameters'
+        'parameters' => 'parameters',
+        'platform' => 'platform',
+        'version' => 'version',
+        'kind' => 'kind',
+        'path' => 'path',
+        'command' => 'command',
+        'capabilities' => 'capabilities',
+        'input_schema' => 'input_schema',
+        'result_schema' => 'result_schema'
     ];
 
     /**
@@ -190,7 +222,15 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'setId',
         'name' => 'setName',
         'description' => 'setDescription',
-        'parameters' => 'setParameters'
+        'parameters' => 'setParameters',
+        'platform' => 'setPlatform',
+        'version' => 'setVersion',
+        'kind' => 'setKind',
+        'path' => 'setPath',
+        'command' => 'setCommand',
+        'capabilities' => 'setCapabilities',
+        'input_schema' => 'setInputSchema',
+        'result_schema' => 'setResultSchema'
     ];
 
     /**
@@ -202,7 +242,15 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'getId',
         'name' => 'getName',
         'description' => 'getDescription',
-        'parameters' => 'getParameters'
+        'parameters' => 'getParameters',
+        'platform' => 'getPlatform',
+        'version' => 'getVersion',
+        'kind' => 'getKind',
+        'path' => 'getPath',
+        'command' => 'getCommand',
+        'capabilities' => 'getCapabilities',
+        'input_schema' => 'getInputSchema',
+        'result_schema' => 'getResultSchema'
     ];
 
     /**
@@ -266,6 +314,14 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('parameters', $data ?? [], null);
+        $this->setIfExists('platform', $data ?? [], null);
+        $this->setIfExists('version', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('path', $data ?? [], null);
+        $this->setIfExists('command', $data ?? [], null);
+        $this->setIfExists('capabilities', $data ?? [], null);
+        $this->setIfExists('input_schema', $data ?? [], null);
+        $this->setIfExists('result_schema', $data ?? [], null);
     }
 
     /**
@@ -306,6 +362,30 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         if ($this->container['parameters'] === null) {
             $invalidProperties[] = "'parameters' can't be null";
+        }
+        if ($this->container['platform'] === null) {
+            $invalidProperties[] = "'platform' can't be null";
+        }
+        if ($this->container['version'] === null) {
+            $invalidProperties[] = "'version' can't be null";
+        }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
+        if ($this->container['path'] === null) {
+            $invalidProperties[] = "'path' can't be null";
+        }
+        if ($this->container['command'] === null) {
+            $invalidProperties[] = "'command' can't be null";
+        }
+        if ($this->container['capabilities'] === null) {
+            $invalidProperties[] = "'capabilities' can't be null";
+        }
+        if ($this->container['input_schema'] === null) {
+            $invalidProperties[] = "'input_schema' can't be null";
+        }
+        if ($this->container['result_schema'] === null) {
+            $invalidProperties[] = "'result_schema' can't be null";
         }
         return $invalidProperties;
     }
@@ -426,6 +506,222 @@ class ActionDefinition implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable parameters cannot be null');
         }
         $this->container['parameters'] = $parameters;
+
+        return $this;
+    }
+
+    /**
+     * Gets platform
+     *
+     * @return string
+     */
+    public function getPlatform()
+    {
+        return $this->container['platform'];
+    }
+
+    /**
+     * Sets platform
+     *
+     * @param string $platform platform
+     *
+     * @return self
+     */
+    public function setPlatform($platform)
+    {
+        if (is_null($platform)) {
+            throw new \InvalidArgumentException('non-nullable platform cannot be null');
+        }
+        $this->container['platform'] = $platform;
+
+        return $this;
+    }
+
+    /**
+     * Gets version
+     *
+     * @return int
+     */
+    public function getVersion()
+    {
+        return $this->container['version'];
+    }
+
+    /**
+     * Sets version
+     *
+     * @param int $version version
+     *
+     * @return self
+     */
+    public function setVersion($version)
+    {
+        if (is_null($version)) {
+            throw new \InvalidArgumentException('non-nullable version cannot be null');
+        }
+        $this->container['version'] = $version;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            throw new \InvalidArgumentException('non-nullable kind cannot be null');
+        }
+        $this->container['kind'] = $kind;
+
+        return $this;
+    }
+
+    /**
+     * Gets path
+     *
+     * @return string
+     */
+    public function getPath()
+    {
+        return $this->container['path'];
+    }
+
+    /**
+     * Sets path
+     *
+     * @param string $path path
+     *
+     * @return self
+     */
+    public function setPath($path)
+    {
+        if (is_null($path)) {
+            throw new \InvalidArgumentException('non-nullable path cannot be null');
+        }
+        $this->container['path'] = $path;
+
+        return $this;
+    }
+
+    /**
+     * Gets command
+     *
+     * @return string
+     */
+    public function getCommand()
+    {
+        return $this->container['command'];
+    }
+
+    /**
+     * Sets command
+     *
+     * @param string $command command
+     *
+     * @return self
+     */
+    public function setCommand($command)
+    {
+        if (is_null($command)) {
+            throw new \InvalidArgumentException('non-nullable command cannot be null');
+        }
+        $this->container['command'] = $command;
+
+        return $this;
+    }
+
+    /**
+     * Gets capabilities
+     *
+     * @return array<string,mixed>
+     */
+    public function getCapabilities()
+    {
+        return $this->container['capabilities'];
+    }
+
+    /**
+     * Sets capabilities
+     *
+     * @param array<string,mixed> $capabilities capabilities
+     *
+     * @return self
+     */
+    public function setCapabilities($capabilities)
+    {
+        if (is_null($capabilities)) {
+            throw new \InvalidArgumentException('non-nullable capabilities cannot be null');
+        }
+        $this->container['capabilities'] = $capabilities;
+
+        return $this;
+    }
+
+    /**
+     * Gets input_schema
+     *
+     * @return array<string,mixed>
+     */
+    public function getInputSchema()
+    {
+        return $this->container['input_schema'];
+    }
+
+    /**
+     * Sets input_schema
+     *
+     * @param array<string,mixed> $input_schema input_schema
+     *
+     * @return self
+     */
+    public function setInputSchema($input_schema)
+    {
+        if (is_null($input_schema)) {
+            throw new \InvalidArgumentException('non-nullable input_schema cannot be null');
+        }
+        $this->container['input_schema'] = $input_schema;
+
+        return $this;
+    }
+
+    /**
+     * Gets result_schema
+     *
+     * @return array<string,mixed>
+     */
+    public function getResultSchema()
+    {
+        return $this->container['result_schema'];
+    }
+
+    /**
+     * Sets result_schema
+     *
+     * @param array<string,mixed> $result_schema result_schema
+     *
+     * @return self
+     */
+    public function setResultSchema($result_schema)
+    {
+        if (is_null($result_schema)) {
+            throw new \InvalidArgumentException('non-nullable result_schema cannot be null');
+        }
+        $this->container['result_schema'] = $result_schema;
 
         return $this;
     }

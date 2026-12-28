@@ -11,6 +11,7 @@ README.md
 RELEASE.md
 SECURITY.md
 VERSION
+actions.json
 analytics-response.json
 analytics.json
 assets/catchr.png
@@ -19,6 +20,7 @@ composer.lock
 examples.json
 examples/campaigns.php
 generated/Api/AccountsApi.php
+generated/Api/ActionsApi.php
 generated/Api/AnalyticsApi.php
 generated/Api/ConnectorsApi.php
 generated/Api/DestinationsApi.php
@@ -34,6 +36,11 @@ generated/Model/AccountList.php
 generated/Model/AccountSource.php
 generated/Model/ActionCapability.php
 generated/Model/ActionDefinition.php
+generated/Model/ActionRequest.php
+generated/Model/ActionResponse.php
+generated/Model/ActionStageReference.php
+generated/Model/ActionTarget.php
+generated/Model/ActionTargetResult.php
 generated/Model/Connector.php
 generated/Model/ConnectorAction.php
 generated/Model/ConnectorActions.php

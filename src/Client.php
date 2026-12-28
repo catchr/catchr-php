@@ -32,6 +32,56 @@ trait QueryResponse
         return (new Api\Api\AccountsApi($this->http, $this->config))->getAccount($platform, $id);
     }
 
+    public function createAdsAd(Api\Model\ActionRequest|array $body, ?bool $stage = null): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->createAdsAd($body, null === $stage ? null : ($stage ? "true" : "false"));
+    }
+
+    public function updateAdsBudget(Api\Model\ActionRequest|array $body, ?bool $stage = null): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->updateAdsBudget($body, null === $stage ? null : ($stage ? "true" : "false"));
+    }
+
+    public function createAdsCampaign(Api\Model\ActionRequest|array $body, ?bool $stage = null): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->createAdsCampaign($body, null === $stage ? null : ($stage ? "true" : "false"));
+    }
+
+    public function enableAdsCampaign(Api\Model\ActionRequest|array $body, ?bool $stage = null): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->enableAdsCampaign($body, null === $stage ? null : ($stage ? "true" : "false"));
+    }
+
+    public function getAdsCampaign(Api\Model\ActionRequest|array $body): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->getAdsCampaign($body);
+    }
+
+    public function listAdsCampaigns(Api\Model\ActionRequest|array $body): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->listAdsCampaigns($body);
+    }
+
+    public function pauseAdsCampaign(Api\Model\ActionRequest|array $body, ?bool $stage = null): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->pauseAdsCampaign($body, null === $stage ? null : ($stage ? "true" : "false"));
+    }
+
+    public function updateAdsCampaign(Api\Model\ActionRequest|array $body, ?bool $stage = null): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->updateAdsCampaign($body, null === $stage ? null : ($stage ? "true" : "false"));
+    }
+
+    public function confirmAction(Api\Model\ActionStageReference|array $body): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->confirmAction($body);
+    }
+
+    public function getActionStatus(Api\Model\ActionStageReference|array $body): Api\Model\ActionResponse
+    {
+        return (new Api\Api\ActionsApi($this->http, $this->config))->getActionStatus($body);
+    }
+
     public function listConnectors(?string $category = null, ?string $capability = null): Api\Model\ConnectorList
     {
         return (new Api\Api\ConnectorsApi($this->http, $this->config))->listConnectors($category, $capability);
