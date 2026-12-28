@@ -589,7 +589,7 @@ class Query implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets fields
      *
-     * @param string[]|null $fields Ordered field IDs from the connector catalogue. Use this list alone to infer roles. Fields absent from the static catalogue are treated as dimensions.
+     * @param string[]|null $fields Ordered field IDs from the connector catalogue. Use this list alone to infer roles. Use external_field_id for saved custom fields. Other fields absent from the static catalogue are treated as dimensions.
      *
      * @return self
      */

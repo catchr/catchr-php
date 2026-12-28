@@ -34,7 +34,7 @@ require __DIR__.'/../vendor/autoload.php';
 
 $client = new Catchr\Client(getenv('CATCHR_API_KEY'), getenv('CATCHR_BASE_URL') ?: 'https://api.catchr.io/v1');
 $query = json_decode(file_get_contents(__DIR__.'/../query.json'), true, 512, JSON_THROW_ON_ERROR);
-echo json_encode($client->query($query), JSON_THROW_ON_ERROR);
+echo json_encode($client->analytics->query($query), JSON_THROW_ON_ERROR);
 ~~~
 
 Example response
@@ -132,4 +132,4 @@ synthetic data. [Report security issues privately](SECURITY.md).
 Catchr distributes this SDK under the [MIT License](LICENSE).
 
 Generated from [Catchr OpenAPI 1.0.0](openapi.json).
-Contract SHA-256 `3c30550334f9638f1c018d7b8aadce9d30dc7ac61488f735e913a614af29f429`.
+Contract SHA-256 `84b06a7a7869469a3de0a4efc17024dc3ad72f43dfba5224e4e3335f40daa987`.

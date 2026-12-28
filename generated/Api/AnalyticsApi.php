@@ -766,7 +766,7 @@ class AnalyticsApi
         }
 
 
-        $resourcePath = '/query';
+        $resourcePath = '/analytics/query';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
